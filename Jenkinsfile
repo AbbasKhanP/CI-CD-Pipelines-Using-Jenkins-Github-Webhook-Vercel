@@ -21,10 +21,16 @@ pipeline {
                 bat 'npm run build'
             }
         }
-        stage('Deploy') {
-            steps {
-                bat 'npx vercel --prod --yes --token=%VERCEL_TOKEN%'
-            }
-        }
+
+stage('Deploy') {
+    steps {
+        bat '''
+            npx vercel link --project ci-cd-pipelines-using-jenkins-github-webhook-vercel --yes --token=%VERCEL_TOKEN%
+
+            npx vercel --prod --yes --token=%VERCEL_TOKEN%
+        '''
+    }
+}
+
     }
 }
